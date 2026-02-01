@@ -7,6 +7,7 @@ import org.example.evaluations.evaluation.models.Cart;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import java.sql.Array;
 import java.time.Instant;
 import java.time.format.DateTimeFormatter;
 import java.util.*;
@@ -19,27 +20,33 @@ public class FakeStoreCartService implements ICartService {
 
     public Cart getCartById(Long cartId) {
         //Add your implementation here
-        return null;
+        return from(fakeStoreClient.getCartById(cartId));
+
     }
 
     public List<Cart> getCartByUserId(Long userId) {
         //Add your implementation here
-        return null;
+        FakeStoreCart[] response= fakeStoreClient.getCartsByUserId(userId);
+
+        return Arrays.stream(response)
+                .map(this::from)
+                .toList();
+
     }
 
     public Cart deleteCartById(Long cartId) {
         //Add your implementation here
-        return null;
+        return from(fakeStoreClient.deleteCartById(cartId));
     }
 
     public Cart updateCart(Long cartId,Cart request) {
         //Add your implementation here
-        return null;
+        return from(fakeStoreClient.updateCart(cartId,from(request)));
     }
 
     public Cart addCart(Cart request) {
         //Add your implementation here
-        return null;
+        return from(fakeStoreClient.addCart(from(request)));
     }
 
     private FakeStoreCart from(Cart cart) {
