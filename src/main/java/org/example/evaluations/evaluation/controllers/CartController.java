@@ -17,7 +17,7 @@ public class CartController {
     //Add your APIs here
 
     @GetMapping("/{cartId}")
-    public Cart getCartById(@PathVariable Long id)
+    public Cart getCartById(@RequestParam Long id)
     {
         return cartService.getCartById(id);
     }
